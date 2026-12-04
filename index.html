@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>企业 AI 落地 · 培训陪跑与驻厂部署</title>
+<meta name="description" content="两条合作线：培训陪跑让团队自己会用 AI，驻厂部署让业务工作流在企业自己的电脑上跑起来。真实系统、真实项目、可验收交付。">
+<style>
+  :root{
+    --ink:#14161A;
+    --ink-2:#32373F;
+    --muted:#6E747D;
+    --paper:#FBFAF7;
+    --surface:#FFFFFF;
+    --line:#E7E2D9;
+    --line-2:#D8D2C6;
+    --accent:#A9552B;
+    --accent-2:#C97A4E;
+    --accent-soft:#F6EDE5;
+    --dark:#0D0F12;
+    --dark-2:#161A1F;
+    --radius:14px;
+    --max:1160px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    font-size:16px;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#E9D3C4}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+  .serif{font-family:"Songti SC","Noto Serif SC","Source Han Serif SC",serif}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(13,15,18,.82);
+    backdrop-filter:saturate(140%) blur(14px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .nav{
+    height:64px;display:flex;align-items:center;justify-content:space-between;
+    color:#fff;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-size:15px;letter-spacing:.04em}
+  .brand .dot{
+    width:9px;height:9px;border-radius:50%;
+    background:var(--accent-2);
+    box-shadow:0 0 0 4px rgba(201,122,78,.16);
+  }
+  .nav-links{display:flex;gap:30px;font-size:13.5px;color:rgba(255,255,255,.72)}
+  .nav-links a{text-decoration:none;transition:color .2s}
+  .nav-links a:hover{color:#fff}
+  .nav-cta{
+    font-size:13.5px;text-decoration:none;
+    border:1px solid rgba(255,255,255,.28);
+    padding:8px 16px;border-radius:999px;
+    transition:background .2s,border-color .2s;
+  }
+  .nav-cta:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.5)}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(900px 520px at 78% 18%, rgba(169,85,43,.30), transparent 62%),
+      radial-gradient(700px 420px at 8% 92%, rgba(72,92,120,.22), transparent 60%),
+      var(--dark);
+    color:#fff;
+    padding:92px 0 84px;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size:72px 72px;
+    mask-image:linear-gradient(to bottom, rgba(0,0,0,.55), transparent 78%);
+    pointer-events:none;
+  }
+  .hero .wrap{position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:64px;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:12.5px;letter-spacing:.18em;color:rgba(255,255,255,.62);
+    margin-bottom:26px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--accent-2)}
+  h1{
+    font-size:clamp(38px,4.6vw,62px);
+    line-height:1.18;
+    letter-spacing:-.01em;
+    font-weight:600;
+    margin:0 0 24px;
+  }
+  h1 em{font-style:normal;color:#E7B08A}
+  .hero p.lead{
+    font-size:17.5px;line-height:1.9;color:rgba(255,255,255,.74);
+    max-width:33em;margin:0 0 36px;
+  }
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:46px}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    text-decoration:none;font-size:15px;font-weight:500;
+    padding:13px 24px;border-radius:999px;
+    transition:transform .2s, background .2s, border-color .2s;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:#B96033}
+  .btn-ghost{border:1px solid rgba(255,255,255,.26);color:#fff}
+  .btn-ghost:hover{border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.06)}
+  .btn .arw{font-size:15px;opacity:.8}
+  .facts{
+    display:flex;gap:38px;flex-wrap:wrap;
+    padding-top:26px;border-top:1px solid rgba(255,255,255,.12);
+  }
+  .fact b{display:block;font-size:22px;font-weight:600;letter-spacing:-.01em}
+  .fact span{font-size:12.5px;color:rgba(255,255,255,.55);letter-spacing:.04em}
+  .shot{
+    border-radius:16px;overflow:hidden;
+    border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 40px 80px -30px rgba(0,0,0,.75), 0 2px 0 rgba(255,255,255,.06) inset;
+    transform:translateY(6px);
+  }
+  .shot img{width:100%}
+  .shot-cap{
+    margin-top:14px;font-size:12.5px;color:rgba(255,255,255,.45);
+    display:flex;justify-content:space-between;letter-spacing:.03em;
+  }
+
+  /* ---------- sections ---------- */
+  section{padding:92px 0}
+  .sec-head{display:grid;grid-template-columns:150px 1fr;gap:40px;margin-bottom:56px;align-items:start}
+  .sec-no{
+    font-size:12px;letter-spacing:.2em;color:var(--accent);
+    padding-top:8px;border-top:1px solid var(--line-2);
+  }
+  h2{
+    font-size:clamp(27px,3vw,38px);line-height:1.3;font-weight:600;
+    margin:0 0 16px;letter-spacing:-.01em;
+  }
+  .sec-sub{color:var(--muted);font-size:16.5px;max-width:40em;margin:0}
+
+  /* problem cards */
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .pcard{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:30px 28px;
+  }
+  .pcard .k{font-size:12px;color:var(--accent);letter-spacing:.14em;margin-bottom:14px}
+  .pcard h3{font-size:18px;margin:0 0 10px;font-weight:600}
+  .pcard p{margin:0;color:var(--muted);font-size:15px}
+
+  /* offers */
+  .offers{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .offer{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:36px 34px;display:flex;flex-direction:column;
+  }
+  .offer.dark{
+    background:linear-gradient(165deg,#12151A,#1B2027 70%);
+    border-color:#22272E;color:#fff;
+  }
+  .offer-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}
+  .offer h3{font-size:23px;margin:0;font-weight:600;letter-spacing:-.01em}
+  .tag{
+    font-size:11.5px;letter-spacing:.1em;padding:5px 10px;border-radius:999px;
+    border:1px solid var(--line-2);color:var(--muted);white-space:nowrap;
+  }
+  .offer.dark .tag{border-color:rgba(255,255,255,.22);color:rgba(255,255,255,.6)}
+  .price{display:flex;align-items:baseline;gap:8px;margin:6px 0 6px}
+  .price b{font-size:40px;font-weight:600;letter-spacing:-.02em}
+  .price span{color:var(--muted);font-size:14px}
+  .offer.dark .price span{color:rgba(255,255,255,.55)}
+  .offer .for{font-size:14.5px;color:var(--muted);margin:0 0 24px;min-height:3em}
+  .offer.dark .for{color:rgba(255,255,255,.62)}
+  .offer ul{list-style:none;padding:0;margin:0 0 26px}
+  .offer li{
+    position:relative;padding-left:20px;font-size:15px;margin-bottom:11px;color:var(--ink-2);
+  }
+  .offer.dark li{color:rgba(255,255,255,.82)}
+  .offer li::before{
+    content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;
+    border-radius:50%;background:var(--accent-2);
+  }
+  .offer .meta{
+    margin-top:auto;padding-top:20px;border-top:1px solid var(--line);
+    font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px;
+  }
+  .offer.dark .meta{border-color:rgba(255,255,255,.12);color:rgba(255,255,255,.55)}
+  .note{
+    margin-top:26px;padding:22px 26px;border-radius:14px;
+    background:var(--accent-soft);border:1px solid #EEDBCC;
+    font-size:14.5px;color:#6B4A38;
+  }
+  .note b{color:#4A2C1C}
+
+  /* training */
+  .tracks{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .track{
+    border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);
+    padding:30px 28px;display:flex;flex-direction:column;
+  }
+  .track .lvl{
+    font-size:11.5px;letter-spacing:.14em;color:#fff;background:var(--ink);
+    align-self:flex-start;padding:4px 10px;border-radius:4px;margin-bottom:16px;
+  }
+  .track:nth-child(2) .lvl{background:#3E4A3C}
+  .track:nth-child(3) .lvl{background:var(--accent)}
+  .track h3{font-size:19px;margin:0 0 8px;font-weight:600;line-height:1.45}
+  .track .who{font-size:13px;color:var(--muted);margin:0 0 14px}
+  .track p{font-size:14.5px;color:var(--ink-2);margin:0 0 16px}
+  .track .take{
+    margin-top:auto;font-size:13.5px;color:var(--ink-2);
+    background:var(--paper);border-radius:10px;padding:12px 14px;border:1px solid var(--line);
+  }
+  .track .take b{display:block;font-size:11.5px;letter-spacing:.08em;color:var(--muted);margin-bottom:4px;font-weight:500}
+
+  /* cases */
+  .case{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;
+    padding:44px 0;border-top:1px solid var(--line);
+  }
+  .case:first-of-type{border-top:0;padding-top:0}
+  .case.rev{grid-template-columns:.95fr 1.05fr}
+  .case-img{
+    border-radius:14px;overflow:hidden;border:1px solid var(--line-2);
+    box-shadow:0 24px 50px -28px rgba(15,20,26,.35);
+    background:#0E1216;
+  }
+  .case-img img{width:100%}
+  .case .body h3{font-size:25px;margin:0 0 6px;font-weight:600;letter-spacing:-.01em}
+  .case .kicker{font-size:12px;letter-spacing:.14em;color:var(--accent);margin-bottom:14px}
+  .case .body p{color:var(--muted);font-size:15.5px;margin:0 0 20px}
+  .stats{display:flex;gap:34px;flex-wrap:wrap;margin:0 0 20px}
+  .stats div b{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em}
+  .stats div span{font-size:12.5px;color:var(--muted)}
+  .chiplist{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+  .chiplist li{
+    font-size:13px;padding:6px 12px;border-radius:999px;
+    border:1px solid var(--line-2);color:var(--ink-2);background:var(--surface);
+  }
+
+  /* quality */
+  .gates{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:g}
+  .gate{
+    border-top:2px solid var(--ink);padding-top:18px;
+  }
+  .gate .n{font-size:12px;color:var(--accent);letter-spacing:.12em;margin-bottom:8px}
+  .gate h4{font-size:16.5px;margin:0 0 8px;font-weight:600}
+  .gate p{margin:0;font-size:14px;color:var(--muted)}
+
+  /* process */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .step{position:relative;padding:26px 22px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+  .step .n{font-size:26px;font-weight:600;color:var(--line-2);line-height:1;margin-bottom:12px}
+  .step h4{font-size:16px;margin:0 0 8px;font-weight:600}
+  .step p{margin:0;font-size:13.5px;color:var(--muted)}
+
+  /* pricing table */
+  .table{width:100%;border-collapse:collapse;font-size:15px;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .table th,.table td{text-align:left;padding:16px 20px;border-bottom:1px solid var(--line);vertical-align:top}
+  .table th{font-size:12.5px;letter-spacing:.1em;color:var(--muted);font-weight:500;background:#F6F4EF}
+  .table td:first-child{font-weight:500;width:31%}
+  .table tr:last-child td{border-bottom:0}
+  .table td b{color:var(--accent)}
+
+  /* faq */
+  .faq{border-top:1px solid var(--line)}
+  details{border-bottom:1px solid var(--line);padding:20px 4px}
+  summary{
+    cursor:pointer;font-size:16.5px;font-weight:500;list-style:none;
+    display:flex;justify-content:space-between;gap:20px;align-items:center;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:20px;color:var(--accent);font-weight:400;transition:transform .2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{margin:14px 0 2px;color:var(--muted);font-size:15px;max-width:52em}
+
+  /* cta */
+  .cta{
+    background:var(--dark);color:#fff;border-radius:22px;
+    padding:64px 56px;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center;
+    position:relative;overflow:hidden;
+  }
+  .cta::after{
+    content:"";position:absolute;right:-140px;top:-140px;width:420px;height:420px;
+    background:radial-gradient(circle, rgba(169,85,43,.42), transparent 65%);
+  }
+  .cta h2{color:#fff;margin-bottom:14px;position:relative}
+  .cta p{color:rgba(255,255,255,.65);margin:0 0 28px;font-size:15.5px;position:relative}
+  .qr{
+    display:flex;gap:18px;align-items:center;position:relative;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);
+    border-radius:14px;padding:18px;
+  }
+  .qr .box{
+    width:104px;height:104px;border-radius:8px;background:rgba(255,255,255,.9);
+    display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+    color:#8A8F98;font-size:11px;text-align:center;line-height:1.5;
+  }
+  .qr div p{margin:0;font-size:13px;color:rgba(255,255,255,.55);line-height:1.7}
+  .qr div p b{display:block;color:#fff;font-size:14.5px;font-weight:500;margin-bottom:2px}
+
+  footer{padding:44px 0 56px;color:var(--muted);font-size:13px}
+  .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease, transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .rv{opacity:1;transform:none;transition:none}
+  }
+
+  /* responsive */
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr;gap:44px}
+    .sec-head{grid-template-columns:1fr;gap:16px}
+    .sec-no{border-top:0;padding-top:0}
+    .grid-3,.tracks,.gates,.steps{grid-template-columns:1fr 1fr}
+    .offers{grid-template-columns:1fr}
+    .case,.case.rev{grid-template-columns:1fr;gap:26px}
+    .case.rev .case-img{order:-1}
+    .cta{grid-template-columns:1fr;padding:44px 30px}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 20px}
+    section{padding:64px 0}
+    .hero{padding:64px 0 56px}
+    .nav-links{display:none}
+    .grid-3,.tracks,.gates,.steps{grid-template-columns:1fr}
+    h1{font-size:34px}
+    .facts{gap:24px}
+    .offer{padding:28px 22px}
+    .price b{font-size:34px}
+    .table{font-size:14px}
+    .table th,.table td{padding:12px 14px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand"><span class="dot"></span>企业 AI 落地</div>
+    <nav class="nav-links">
+      <a href="#problem">为什么</a>
+      <a href="#offer">合作方式</a>
+      <a href="#training">培训</a>
+      <a href="#cases">案例</a>
+      <a href="#pricing">报价</a>
+    </nav>
+    <a class="nav-cta" href="#contact">预约演示</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">企业 AI 培训 · 驻厂部署</div>
+          <h1 class="serif">从「会用一点」<br>到<em>「能交付」</em></h1>
+          <p class="lead">
+            两条合作线，一种结果：团队自己会做，系统在自己机器上跑。<br>
+            不做通用课程，也不卖一次性模板——交付的是你团队能重复使用的能力。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#offer">看合作方式 <span class="arw">→</span></a>
+            <a class="btn btn-ghost" href="#contact">预约 30 分钟演示</a>
+          </div>
+          <div class="facts">
+            <div class="fact"><b>3 套</b><span>在运行的 AI 系统</span></div>
+            <div class="fact"><b>200+</b><span>真实项目记录</span></div>
+            <div class="fact"><b>本地部署</b><span>数据与经验留在企业</span></div>
+          </div>
+        </div>
+        <div>
+          <figure class="shot" style="margin:0">
+            <img src="assets/lingxi.jpg" alt="灵犀 · AI 内容创作工作台界面" loading="eager">
+          </figure>
+          <div class="shot-cap"><span>灵犀 · 内容创作工作台（本机真实运行）</span><span>01 / 04</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 01 PROBLEM -->
+  <section id="problem">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-no">01 / 为什么</div>
+        <div>
+          <h2>大多数企业不缺工具，<br>缺的是「能交付」</h2>
+          <p class="sec-sub">买了账号、上过课，回到工位还是原来那套流程。问题不在 AI 不够强，而在方法没有落到具体任务上。</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="pcard rv">
+          <div class="k">现 象 一</div>
+          <h3>账号买了，没人真用</h3>
+          <p>培训讲的是概念和演示，回到自己的资料和流程上，不知道第一步该改哪里。</p>
+        </div>
+        <div class="pcard rv">
+          <div class="k">现 象 二</div>
+          <h3>只有一两个人会用</h3>
+          <p>经验锁在个人手里，换人、扩人就从零开始；越依赖个人，越不敢扩大使用。</p>
+        </div>
+        <div class="pcard rv">
+          <div class="k">现 象 三</div>
+          <h3>结果不稳定，不敢对外</h3>
+          <p>同样的输入，这次能用下次不能用；没有验收标准，就无法进入正式交付流程。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 OFFER -->
+  <section id="offer" style="background:#F5F3EE;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-no">02 / 合作方式</div>
+        <div>
+          <h2>两条线：一条让人会，<br>一条让系统跑</h2>
+          <p class="sec-sub">价格一致，交付不同。可以只选一条，也可以先培训跑通场景，再把流程做成系统。</p>
+        </div>
+      </div>
+
+      <div class="offers">
+        <article class="offer rv">
+          <div class="offer-top">
+            <h3>培训陪跑</h3>
+            <span class="tag">让人会</span>
+          </div>
+          <div class="price"><b>¥19,800</b><span>/ 月</span></div>
+          <p class="for">适合第一次把 AI 用进业务、还没有专职 AI 岗的团队。</p>
+          <ul>
+            <li>每月 4–5 次，每周 1 次，每次不低于 4 小时</li>
+            <li>线下到场或线上陪跑，按团队节奏安排</li>
+            <li>复盘企业当前问题，确定本周要解决的场景</li>
+            <li>新技术与解决方案分型：什么任务该交给哪类工具</li>
+            <li>实际业务操作指导：用你们自己的资料当场做一遍</li>
+          </ul>
+          <div class="meta"><span>3 个月起</span><span>含月度记录与交接</span><span>可加场景</span></div>
+        </article>
+
+        <article class="offer dark rv">
+          <div class="offer-top">
+            <h3>驻厂 AI 工作流</h3>
+            <span class="tag">让系统跑</span>
+          </div>
+          <div class="price"><b>¥19,800</b><span>/ 月</span></div>
+          <p class="for">适合已有明确业务要跑成系统、希望能力留在自己手里的企业。</p>
+          <ul>
+            <li>每月 4–5 次驻厂，每次不低于 4 小时</li>
+            <li>搭建企业私有工作流、AI 工具与模板</li>
+            <li>部署到企业指定电脑，权限与数据边界按企业要求配置</li>
+            <li>把流程写成操作文档，培训交接给自己的负责人</li>
+            <li>持续维护与迭代，能力可导出、可迁移</li>
+          </ul>
+          <div class="meta"><span>建议 6 个月起</span><span>企业提供电脑与算力</span><span>模型费用单列</span></div>
+        </article>
+      </div>
+
+      <div class="note rv">
+        <b>为什么这样定价：</b>两条线同价，但买的不是同一种东西——一条买「人会」，一条买「系统跑」。
+        培训 3 个月足以跑通场景；驻厂涉及部署与沉淀，建议按 6 个月评估，两个季度才能看出稳定产出。
+        新增定制系统或 Agent 目标，按范围单独评估，不混进月费里。
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 TRAINING -->
+  <section id="training">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-no">03 / 培训</div>
+        <div>
+          <h2>三轨课程，<br>按人群分开上</h2>
+          <p class="sec-sub">不把所有人塞进同一堂课。业务岗学怎么用，技术岗学怎么造，负责人学怎么管。</p>
+        </div>
+      </div>
+
+      <div class="tracks">
+        <article class="track rv">
+          <span class="lvl">A · 业务岗</span>
+          <h3>把 Agent 用进日常工作</h3>
+          <p class="who">销售、运营、人事、财务等一线执行者</p>
+          <p>从「问一句答一句」，过渡到把整件事交给 Agent：豆包、WorkBuddy、Codex 分别适合什么任务，怎样交代清楚资料、要求与验收。</p>
+          <div class="take"><b>带走</b>3 个本岗位场景的完整任务卡（目标 / 资料 / 要求 / 交付 / 验收）</div>
+        </article>
+
+        <article class="track rv">
+          <span class="lvl">B · 技术 / 数字化</span>
+          <h3>用 Harness 造自己的工具</h3>
+          <p class="who">IT、数字化、流程与系统负责人</p>
+          <p>不止会用现成产品，而是把内部流程做成可复用的工具：DeepSeek Harness 的任务编排、工具接入、权限与版本，做到换人也能接手。</p>
+          <div class="take"><b>带走</b>1–2 个自建工具，含接入方式与权限说明</div>
+        </article>
+
+        <article class="track rv">
+          <span class="lvl">C · 管理者</span>
+          <h3>让 Bot 真正理解业务</h3>
+          <p class="who">管理者、AI 负责人、业务负责人</p>
+          <p>解决「买了不会管」：选型与成本口径、数据与权限边界、任务怎么分派与复核、经验怎么沉淀成企业资产。</p>
+          <div class="take"><b>带走</b>企业 AI 能力地图，以及一套可执行的运营规则</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 CASES -->
+  <section id="cases" style="background:#F5F3EE;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-no">04 / 案例</div>
+        <div>
+          <h2>不是效果图，<br>是正在运行的系统</h2>
+          <p class="sec-sub">下面三套系统都在本机真实运行，现场可打开验证：能点、能跑、有历史记录。</p>
+        </div>
+      </div>
+
+      <article class="case rv">
+        <div class="case-img"><img src="assets/lingxi.jpg" alt="灵犀工作台" loading="lazy"></div>
+        <div class="body">
+          <div class="kicker">内容创作 · 通用工作台</div>
+          <h3>灵犀 Lumen</h3>
+          <p>一句话开始创作，常用的多步流程可以固定成「工具」，下次直接复用。Bot、创作工具、复刻模板、任务记录在同一个工作台里。</p>
+          <div class="stats">
+            <div><b>6 类</b><span>Bot 助手</span></div>
+            <div><b>19 个</b><span>创作工具</span></div>
+            <div><b>137 条</b><span>任务记录</span></div>
+          </div>
+          <ul class="chiplist">
+            <li>一句话起任务</li><li>常用步骤变工具</li><li>模板复用</li><li>全过程留痕</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="case rev rv">
+        <div class="body">
+          <div class="kicker">电商素材 · 定制系统</div>
+          <h3>灵魅 · 电商 AI 素材系统</h3>
+          <p>把「商品资料进、整套素材出」装进系统：主图、详情页、主图视频按平台规范打包。先审核再生成，每张都有质检，改文案不用重出图。</p>
+          <div class="stats">
+            <div><b>200+</b><span>项目记录</span></div>
+            <div><b>4 种</b><span>创作模式</span></div>
+            <div><b>全链路</b><span>可追溯交付</span></div>
+          </div>
+          <ul class="chiplist">
+            <li>严格参考换主体</li><li>提示词复刻</li><li>爆款复刻</li><li>平台级质检</li>
+          </ul>
+        </div>
+        <div class="case-img"><img src="assets/lingmei.jpg" alt="灵魅 · 电商 AI 素材系统界面" loading="lazy"></div>
+      </article>
+
+      <article class="case rv">
+        <div class="case-img" style="padding:38px 34px;background:#12151A">
+          <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;color:#fff">
+            <div style="border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:18px 14px;text-align:center">
+              <div style="font-size:11px;letter-spacing:.14em;color:rgba(255,255,255,.45);margin-bottom:6px">参 考 图</div>
+              <div class="serif" style="font-size:19px">构图与造型</div>
+            </div>
+            <div style="color:#C97A4E;font-size:18px">→</div>
+            <div style="border:1px solid rgba(201,122,78,.5);border-radius:10px;padding:18px 14px;text-align:center;background:rgba(169,85,43,.12)">
+              <div style="font-size:11px;letter-spacing:.14em;color:#E7B08A;margin-bottom:6px">新 生 图</div>
+              <div class="serif" style="font-size:19px">保留产品真值</div>
+            </div>
+          </div>
+          <div style="margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);font-size:12.5px;color:rgba(255,255,255,.45);line-height:1.8">
+            同一件商品，换场景不换结构：材质、颜色、车线、标识按原图，构图与光按参考图。
+          </div>
+        </div>
+        <div class="body">
+          <div class="kicker">技术难点 · 方法沉淀</div>
+          <h3>深度复刻与参考图换主体</h3>
+          <p>单靠提示词做不到稳定：要么结构错，要么材质假。做法是把「参考图约束 + 产品真值 + 多模型协作 + 质量门」固化成工作流，再沉淀成可复用技能，越用越快。</p>
+          <div class="stats">
+            <div><b>0</b><span>人工 PS 合成</span></div>
+            <div><b>可复现</b><span>同结构批量产出</span></div>
+          </div>
+          <ul class="chiplist">
+            <li>产品真值锁定</li><li>生成前确认</li><li>独立质检</li><li>经验写回</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="case rev rv">
+        <div class="body">
+          <div class="kicker">能力底座 · 可交付资产</div>
+          <h3>元 · 能力基座</h3>
+          <p>不是某个行业的现成工具，而是一套「能力操作系统」：每个能力能运行、能按反馈改进、能版本化回滚，也能用一句话或一份资料造出新的。</p>
+          <div class="stats">
+            <div><b>可运行</b><span>预置能力开箱即用</span></div>
+            <div><b>可回滚</b><span>每次改进留版本</span></div>
+            <div><b>可迁移</b><span>能力包导入导出</span></div>
+          </div>
+          <ul class="chiplist">
+            <li>能力即资产</li><li>质量门</li><li>缺口如实标注</li>
+          </ul>
+        </div>
+        <div class="case-img" style="padding:40px 34px;background:#0E1216;color:#fff">
+          <div style="font-size:11px;letter-spacing:.16em;color:rgba(255,255,255,.4);margin-bottom:18px">能 力 卡</div>
+          <div style="display:grid;gap:10px">
+            <div style="display:flex;justify-content:space-between;border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:12px 14px;font-size:13.5px"><span>参考图换主体</span><span style="color:#8FD3A8">可运行</span></div>
+            <div style="display:flex;justify-content:space-between;border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:12px 14px;font-size:13.5px"><span>产物质检与交付</span><span style="color:#8FD3A8">可运行</span></div>
+            <div style="display:flex;justify-content:space-between;border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:12px 14px;font-size:13.5px"><span>能力铸造</span><span style="color:#E7B08A">v2 · 可回滚</span></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 05 QUALITY -->
+  <section id="quality">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-no">05 / 交付</div>
+        <div>
+          <h2>四道门，<br>让结果可以被验收</h2>
+          <p class="sec-sub">AI 有随机性，所以不能靠「看着差不多」。每个环节都有书面确认，出了问题能定位到哪一步。</p>
+        </div>
+      </div>
+      <div class="gates">
+        <div class="gate rv"><div class="n">GATE 01</div><h4>需求单确认</h4><p>场景、输入、交付物、验收标准先写清楚，双方确认后再动手。</p></div>
+        <div class="gate rv"><div class="n">GATE 02</div><h4>生成前确认</h4><p>提示词、素材、模型与费用先看一遍；改一个字、换一张图，就重新确认。</p></div>
+        <div class="gate rv"><div class="n">GATE 03</div><h4>独立质检</h4><p>生成与检查分开做；产品结构、文字、标识、手部与一致性逐项过。</p></div>
+        <div class="gate rv"><div class="n">GATE 04</div><h4>交付留痕</h4><p>每次陪跑和每次交付都有记录：做成了什么、卡在哪、下次谁做什么。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 PROCESS -->
+  <section id="process" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-no">06 / 流程</div>
+        <div>
+          <h2>从聊一次，到跑起来</h2>
+          <p class="sec-sub">第一次沟通不需要准备材料；确定合作后，按四周一个周期推进。</p>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step rv"><div class="n">01</div><h4>评估</h4><p>30 分钟演示，确认场景与合作方式；1 个工作日内回复。</p></div>
+        <div class="step rv"><div class="n">02</div><h4>方案与报价</h4><p>范围、周期、费用书面确认，避免后期加项。</p></div>
+        <div class="step rv"><div class="n">03</div><h4>启动</h4><p>首月集中培训或部署，先跑通 1–2 个真实场景。</p></div>
+        <div class="step rv"><div class="n">04</div><h4>陪跑与维护</h4><p>按周推进，按月复盘；能力逐步交到内部负责人手里。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 PRICING -->
+  <section id="pricing" style="background:#F5F3EE;border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-no">07 / 报价</div>
+        <div>
+          <h2>价格与边界，<br>一次说清</h2>
+          <p class="sec-sub">以下为起步报价，最终以双方书面方案为准；追加服务先确认再执行。</p>
+        </div>
+      </div>
+      <table class="table rv">
+        <thead><tr><th>项目</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>培训陪跑</td><td><b>¥19,800 / 月</b>，3 个月起。每月 4–5 次，每周 1 次，每次不低于 4 小时；线下或线上。</td></tr>
+          <tr><td>驻厂 AI 工作流</td><td><b>¥19,800 / 月</b>，建议 6 个月起。每月 4–5 次驻厂，每次不低于 4 小时；企业提供电脑与算力。</td></tr>
+          <tr><td>新增场景 / 定制系统</td><td>按目标评估，<b>¥9,800 起 / 个</b>；范围与验收标准先书面确认。</td></tr>
+          <tr><td>模型与算力</td><td>由企业提供，或按实际用量单列，使用前确认。</td></tr>
+          <tr><td>差旅</td><td>同城不另计；异地实报实销。</td></tr>
+          <tr><td>付款与验收</td><td>按月预付。培训按服务清单与任务记录验收；系统按约定样本、合格率与运行记录验收。</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:13px;color:var(--muted);margin-top:16px">
+        本文金额为合作报价，不构成收益承诺；结果受模型、素材与双方配合影响。
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-no">08 / 常见问题</div>
+        <div><h2>合作前会问到的</h2></div>
+      </div>
+      <div class="faq rv">
+        <details open>
+          <summary>我们没有技术团队，能做吗？</summary>
+          <p>能。培训线不需要技术背景，业务同事按任务卡就能上手；驻厂线由我们完成部署与配置，企业只需指定一名有执行时间的内部负责人。</p>
+        </details>
+        <details>
+          <summary>用哪家的模型？会不会被绑定？</summary>
+          <p>不绑定。豆包、DeepSeek、Claude、GPT 都可用，按任务选合适的；模型可以更换，流程、提示词与经验留在企业自己的机器上。</p>
+        </details>
+        <details>
+          <summary>数据安全怎么保证？</summary>
+          <p>驻厂方案默认本地部署：数据、素材与提示词不出企业电脑；权限、审计与人工审批按企业要求配置。具体边界在方案里写清楚。</p>
+        </details>
+        <details>
+          <summary>多久能看到效果？</summary>
+          <p>首月跑通 1–2 个真实场景，并留下可复用的任务卡；3 个月形成能交接的流程。系统类项目按阶段验收，不以「感觉变快了」作为标准。</p>
+        </details>
+        <details>
+          <summary>和买 SaaS、上通用课有什么区别？</summary>
+          <p>交付的是能跑的系统和你自己的人，不是账号与课件。系统按你的业务做，流程与经验可以导出，换供应商也不会从零开始。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta rv">
+        <div>
+          <div class="eyebrow" style="margin-bottom:16px">下一步</div>
+          <h2 class="serif">预约 30 分钟演示</h2>
+          <p>现场打开灵犀与灵魅跑一遍，再判断适合哪条合作线。<br>也可以先发：企业情况 + 1–2 个具体痛点 + 一组真实素材，我们 1 个工作日内回复。</p>
+          <p style="font-size:13px;color:rgba(255,255,255,.42)">加微信时注明「企业 AI 落地」，方便优先安排。</p>
+        </div>
+        <div class="qr">
+          <div class="box">微信二维码</div>
+          <div>
+            <p><b>加微信，直接聊场景</b>把最想解决的一件事说清楚即可，不需要提前准备方案。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© 2026 企业 AI 落地 · 培训陪跑与驻厂部署</div>
+    <div>本页案例均来自真实运行系统 · 数据截至 2026 年 12 月</div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var els = document.querySelectorAll('.rv');
+    if(!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('in')}); return; }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    els.forEach(function(e){ io.observe(e); });
+  })();
+</script>
+</body>
+</html>
